@@ -1,6 +1,9 @@
 import { useState } from "react";
+import { useProperty } from "../../context/PropertyContext";
 
 const Sell = () => {
+  const { addProperty } = useProperty();
+
   const [formData, setFormData] = useState({
     title: "",
     location: "",
@@ -22,14 +25,31 @@ const Sell = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    console.log(formData);
-    alert("Property Submitted Successfully!");
+    const newProperty = {
+      id: Date.now(),
+      ...formData,
+    };
+
+    addProperty(newProperty);
+
+    alert("Property Added Successfully!");
+
+    setFormData({
+      title: "",
+      location: "",
+      price: "",
+      bedrooms: "",
+      bathrooms: "",
+      area: "",
+      type: "",
+      description: "",
+    });
   };
 
   return (
     <div className="min-h-screen bg-slate-950 text-white">
 
-      {/* Hero Section */}
+      {/* Hero */}
       <section className="pt-32 pb-20 border-b border-slate-800">
         <div className="max-w-[1600px] mx-auto px-8 lg:px-16 text-center">
 
@@ -45,7 +65,7 @@ const Sell = () => {
         </div>
       </section>
 
-      {/* Form Section */}
+      {/* Form */}
       <section className="py-24">
         <div className="max-w-[1600px] mx-auto px-8 lg:px-16">
 
@@ -56,9 +76,8 @@ const Sell = () => {
               border
               border-slate-800
               rounded-3xl
-              p-8
+              p-10
               lg:p-14
-              shadow-xl
             "
           >
 
@@ -74,16 +93,8 @@ const Sell = () => {
                 value={formData.title}
                 onChange={handleChange}
                 placeholder="Property Title"
-                className="
-                  bg-slate-800
-                  rounded-2xl
-                  px-5
-                  py-4
-                  outline-none
-                  border
-                  border-slate-700
-                  focus:border-cyan-500
-                "
+                className="bg-slate-800 border border-slate-700 rounded-2xl px-5 py-4 focus:border-cyan-500 outline-none"
+                required
               />
 
               <input
@@ -92,16 +103,8 @@ const Sell = () => {
                 value={formData.location}
                 onChange={handleChange}
                 placeholder="Location"
-                className="
-                  bg-slate-800
-                  rounded-2xl
-                  px-5
-                  py-4
-                  outline-none
-                  border
-                  border-slate-700
-                  focus:border-cyan-500
-                "
+                className="bg-slate-800 border border-slate-700 rounded-2xl px-5 py-4 focus:border-cyan-500 outline-none"
+                required
               />
 
               <input
@@ -110,16 +113,8 @@ const Sell = () => {
                 value={formData.price}
                 onChange={handleChange}
                 placeholder="Price"
-                className="
-                  bg-slate-800
-                  rounded-2xl
-                  px-5
-                  py-4
-                  outline-none
-                  border
-                  border-slate-700
-                  focus:border-cyan-500
-                "
+                className="bg-slate-800 border border-slate-700 rounded-2xl px-5 py-4 focus:border-cyan-500 outline-none"
+                required
               />
 
               <input
@@ -128,16 +123,8 @@ const Sell = () => {
                 value={formData.bedrooms}
                 onChange={handleChange}
                 placeholder="Bedrooms"
-                className="
-                  bg-slate-800
-                  rounded-2xl
-                  px-5
-                  py-4
-                  outline-none
-                  border
-                  border-slate-700
-                  focus:border-cyan-500
-                "
+                className="bg-slate-800 border border-slate-700 rounded-2xl px-5 py-4 focus:border-cyan-500 outline-none"
+                required
               />
 
               <input
@@ -146,16 +133,8 @@ const Sell = () => {
                 value={formData.bathrooms}
                 onChange={handleChange}
                 placeholder="Bathrooms"
-                className="
-                  bg-slate-800
-                  rounded-2xl
-                  px-5
-                  py-4
-                  outline-none
-                  border
-                  border-slate-700
-                  focus:border-cyan-500
-                "
+                className="bg-slate-800 border border-slate-700 rounded-2xl px-5 py-4 focus:border-cyan-500 outline-none"
+                required
               />
 
               <input
@@ -164,33 +143,16 @@ const Sell = () => {
                 value={formData.area}
                 onChange={handleChange}
                 placeholder="Area (sqft)"
-                className="
-                  bg-slate-800
-                  rounded-2xl
-                  px-5
-                  py-4
-                  outline-none
-                  border
-                  border-slate-700
-                  focus:border-cyan-500
-                "
+                className="bg-slate-800 border border-slate-700 rounded-2xl px-5 py-4 focus:border-cyan-500 outline-none"
+                required
               />
 
               <select
                 name="type"
                 value={formData.type}
                 onChange={handleChange}
-                className="
-                  bg-slate-800
-                  rounded-2xl
-                  px-5
-                  py-4
-                  outline-none
-                  border
-                  border-slate-700
-                  focus:border-cyan-500
-                  md:col-span-2
-                "
+                className="bg-slate-800 border border-slate-700 rounded-2xl px-5 py-4 focus:border-cyan-500 outline-none md:col-span-2"
+                required
               >
                 <option value="">Property Type</option>
                 <option value="Villa">Villa</option>
@@ -205,30 +167,13 @@ const Sell = () => {
                 value={formData.description}
                 onChange={handleChange}
                 placeholder="Property Description"
-                className="
-                  bg-slate-800
-                  rounded-2xl
-                  px-5
-                  py-4
-                  outline-none
-                  border
-                  border-slate-700
-                  focus:border-cyan-500
-                  md:col-span-2
-                "
-              ></textarea>
+                className="bg-slate-800 border border-slate-700 rounded-2xl px-5 py-4 focus:border-cyan-500 outline-none md:col-span-2"
+                required
+              />
 
               <input
                 type="file"
-                className="
-                  bg-slate-800
-                  rounded-2xl
-                  px-5
-                  py-4
-                  border
-                  border-slate-700
-                  md:col-span-2
-                "
+                className="bg-slate-800 border border-slate-700 rounded-2xl px-5 py-4 md:col-span-2"
               />
 
             </div>
@@ -242,7 +187,7 @@ const Sell = () => {
                 rounded-2xl
                 bg-cyan-600
                 hover:bg-cyan-700
-                transition-all
+                transition
                 font-semibold
                 text-lg
               "
