@@ -1,6 +1,7 @@
 import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { useAuth } from "../../context/AuthContext";
+import { loginUser } from "../../services/authService";
 
 const Login = () => {
   const navigate = useNavigate();
@@ -9,15 +10,24 @@ const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
-    login({
-      name: "Ashutosh",
-      email,
-    });
+    try {
+      const data = await loginUser({
+        email,
+        password,
+      });
 
-    navigate("/dashboard");
+      login(data);
+
+      navigate("/dashboard");
+    } catch (error) {
+      alert(
+        error.response?.data?.message ||
+          "Login Failed"
+      );
+    }
   };
 
   return (
@@ -53,7 +63,9 @@ const Login = () => {
             type="email"
             placeholder="Email Address"
             value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            onChange={(e) =>
+              setEmail(e.target.value)
+            }
             className="
               w-full
               bg-slate-800
@@ -66,13 +78,16 @@ const Login = () => {
               outline-none
               focus:border-cyan-500
             "
+            required
           />
 
           <input
             type="password"
             placeholder="Password"
             value={password}
-            onChange={(e) => setPassword(e.target.value)}
+            onChange={(e) =>
+              setPassword(e.target.value)
+            }
             className="
               w-full
               bg-slate-800
@@ -85,6 +100,7 @@ const Login = () => {
               outline-none
               focus:border-cyan-500
             "
+            required
           />
 
           <button

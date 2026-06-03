@@ -1,6 +1,53 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { useState } from "react";
+import { useAuth } from "../../context/AuthContext";
+import { registerUser } from "../../services/authService";
 
 const Register = () => {
+  const navigate = useNavigate();
+  const { login } = useAuth();
+
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] =
+    useState("");
+  const [
+    confirmPassword,
+    setConfirmPassword,
+  ] = useState("");
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    if (
+      password !==
+      confirmPassword
+    ) {
+      return alert(
+        "Passwords do not match"
+      );
+    }
+
+    try {
+      const data =
+        await registerUser({
+          name,
+          email,
+          password,
+        });
+
+      login(data);
+
+      navigate("/dashboard");
+    } catch (error) {
+      alert(
+        error.response?.data
+          ?.message ||
+          "Registration Failed"
+      );
+    }
+  };
+
   return (
     <div className="min-h-screen bg-slate-950 flex items-center justify-center px-6">
 
@@ -25,11 +72,20 @@ const Register = () => {
           Join PropertyNest today
         </p>
 
-        <form className="mt-10 grid md:grid-cols-2 gap-6">
+        <form
+          onSubmit={handleSubmit}
+          className="mt-10 grid md:grid-cols-2 gap-6"
+        >
 
           <input
             type="text"
             placeholder="Full Name"
+            value={name}
+            onChange={(e) =>
+              setName(
+                e.target.value
+              )
+            }
             className="
               bg-slate-800
               border
@@ -41,11 +97,18 @@ const Register = () => {
               outline-none
               focus:border-cyan-500
             "
+            required
           />
 
           <input
             type="email"
             placeholder="Email Address"
+            value={email}
+            onChange={(e) =>
+              setEmail(
+                e.target.value
+              )
+            }
             className="
               bg-slate-800
               border
@@ -57,11 +120,18 @@ const Register = () => {
               outline-none
               focus:border-cyan-500
             "
+            required
           />
 
           <input
             type="password"
             placeholder="Password"
+            value={password}
+            onChange={(e) =>
+              setPassword(
+                e.target.value
+              )
+            }
             className="
               bg-slate-800
               border
@@ -73,11 +143,20 @@ const Register = () => {
               outline-none
               focus:border-cyan-500
             "
+            required
           />
 
           <input
             type="password"
             placeholder="Confirm Password"
+            value={
+              confirmPassword
+            }
+            onChange={(e) =>
+              setConfirmPassword(
+                e.target.value
+              )
+            }
             className="
               bg-slate-800
               border
@@ -89,9 +168,11 @@ const Register = () => {
               outline-none
               focus:border-cyan-500
             "
+            required
           />
 
           <button
+            type="submit"
             className="
               md:col-span-2
               w-full

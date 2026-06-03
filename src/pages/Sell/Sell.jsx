@@ -22,15 +22,14 @@ const Sell = () => {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     const newProperty = {
-      id: Date.now(),
       ...formData,
     };
 
-    addProperty(newProperty);
+    await addProperty(newProperty);
 
     alert("Property Added Successfully!");
 
