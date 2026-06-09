@@ -6,7 +6,7 @@ import {
 } from "react";
 
 import {
-  getProperties,
+  getMyProperties,
   createProperty,
   deleteProperty as deletePropertyAPI,
   updateProperty as updatePropertyAPI,
@@ -27,7 +27,7 @@ export const PropertyProvider = ({
   const fetchProperties = async () => {
     try {
       const data =
-        await getProperties();
+        await getMyProperties();
 
       setProperties(data);
     } catch (error) {
@@ -99,6 +99,7 @@ export const PropertyProvider = ({
         addProperty,
         deleteProperty,
         updateProperty,
+        fetchProperties,
       }}
     >
       {children}

@@ -1,5 +1,7 @@
 import { useProperty } from "../../context/PropertyContext";
+import { useAuth } from "../../context/AuthContext";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 const Dashboard = () => {
   const {
@@ -7,6 +9,10 @@ const Dashboard = () => {
     deleteProperty,
     updateProperty,
   } = useProperty();
+
+  const { user, logout } = useAuth();
+
+  const navigate = useNavigate();
 
   const [editingId, setEditingId] = useState(null);
 
@@ -38,6 +44,11 @@ const Dashboard = () => {
     setEditingId(null);
   };
 
+  const handleLogout = () => {
+    logout();
+    navigate("/login");
+  };
+
   return (
     <div className="min-h-screen bg-slate-950 text-white">
       <div className="max-w-[1600px] mx-auto px-8 lg:px-16 py-24">
@@ -53,16 +64,31 @@ const Dashboard = () => {
 
             <div className="text-center mb-10">
 
-              <div className="w-24 h-24 rounded-full bg-cyan-600 flex items-center justify-center text-3xl font-bold mx-auto">
-                A
+              <div
+                className="
+                  w-24
+                  h-24
+                  rounded-full
+                  bg-cyan-600
+                  flex
+                  items-center
+                  justify-center
+                  text-3xl
+                  font-bold
+                  mx-auto
+                "
+              >
+                {user?.name
+                  ?.charAt(0)
+                  ?.toUpperCase()}
               </div>
 
               <h2 className="text-xl font-semibold mt-4">
-                Ashutosh
+                {user?.name}
               </h2>
 
-              <p className="text-slate-400">
-                Property Owner
+              <p className="text-slate-400 break-all">
+                {user?.email}
               </p>
 
             </div>
@@ -85,8 +111,28 @@ const Dashboard = () => {
                 Messages
               </button>
 
-              <button className="w-full text-left bg-slate-800 hover:bg-cyan-600 p-4 rounded-xl transition">
+              <button
+                onClick={() =>
+                  navigate("/sell")
+                }
+                className="w-full text-left bg-slate-800 hover:bg-cyan-600 p-4 rounded-xl transition"
+              >
                 Add Property
+              </button>
+
+              <button
+                onClick={handleLogout}
+                className="
+                  w-full
+                  text-left
+                  bg-red-600
+                  hover:bg-red-700
+                  p-4
+                  rounded-xl
+                  transition
+                "
+              >
+                Logout
               </button>
 
             </div>
@@ -131,7 +177,7 @@ const Dashboard = () => {
 
             </div>
 
-            {/* My Properties */}
+            {/* Properties */}
             <div className="bg-slate-900 border border-slate-800 rounded-3xl p-8">
 
               <h2 className="text-2xl font-bold mb-6">
@@ -152,7 +198,6 @@ const Dashboard = () => {
                     >
 
                       {editingId === property._id ? (
-
                         <div className="space-y-4">
 
                           <input
@@ -161,7 +206,8 @@ const Dashboard = () => {
                             onChange={(e) =>
                               setEditData({
                                 ...editData,
-                                title: e.target.value,
+                                title:
+                                  e.target.value,
                               })
                             }
                             className="w-full bg-slate-700 p-3 rounded-xl"
@@ -173,7 +219,8 @@ const Dashboard = () => {
                             onChange={(e) =>
                               setEditData({
                                 ...editData,
-                                location: e.target.value,
+                                location:
+                                  e.target.value,
                               })
                             }
                             className="w-full bg-slate-700 p-3 rounded-xl"
@@ -185,41 +232,51 @@ const Dashboard = () => {
                             onChange={(e) =>
                               setEditData({
                                 ...editData,
-                                price: e.target.value,
+                                price:
+                                  e.target.value,
                               })
                             }
                             className="w-full bg-slate-700 p-3 rounded-xl"
                           />
 
                           <button
-                            onClick={handleUpdate}
+                            onClick={
+                              handleUpdate
+                            }
                             className="bg-green-600 hover:bg-green-700 px-5 py-2 rounded-xl"
                           >
                             Update Property
                           </button>
 
                         </div>
-
                       ) : (
-
                         <div className="flex justify-between items-center">
 
                           <div>
 
                             <h3 className="text-xl font-bold">
-                              {property.title}
+                              {
+                                property.title
+                              }
                             </h3>
 
                             <p className="text-slate-400">
-                              {property.location}
+                              {
+                                property.location
+                              }
                             </p>
 
                             <p className="text-cyan-400 mt-2">
-                              ₹ {property.price}
+                              ₹{" "}
+                              {
+                                property.price
+                              }
                             </p>
 
                             <p className="text-slate-500 text-sm mt-1">
-                              {property.type}
+                              {
+                                property.type
+                              }
                             </p>
 
                           </div>
@@ -228,7 +285,9 @@ const Dashboard = () => {
 
                             <button
                               onClick={() =>
-                                handleEdit(property)
+                                handleEdit(
+                                  property
+                                )
                               }
                               className="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-700"
                             >
@@ -249,7 +308,6 @@ const Dashboard = () => {
                           </div>
 
                         </div>
-
                       )}
 
                     </div>
